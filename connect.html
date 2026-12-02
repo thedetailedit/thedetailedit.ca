@@ -1099,6 +1099,7 @@
     });
 
 
+
     // CONTACT FORM / FORMSPREE
 
     const form = document.getElementById("contactForm");
@@ -1146,6 +1147,10 @@
 
         });
 
+        // Read Formspree's response.
+
+        const result = await response.json();
+
         if (response.ok) {
 
           form.reset();
@@ -1159,14 +1164,22 @@
 
         } else {
 
-          throw new Error("Form submission failed.");
+          // Display the actual error returned by Formspree.
+
+          const errorMessage = result.errors
+            ? result.errors.map(error => error.message).join(" ")
+            : "Formspree returned an error (HTTP " + response.status + ").";
+
+          throw new Error(errorMessage);
 
         }
 
       } catch (error) {
 
+        console.error("Form submission error:", error);
+
         formStatus.textContent =
-          "Something went wrong while sending your inquiry. Please try again in a moment.";
+          "Submission error: " + error.message;
 
         formStatus.className = "form-status error";
 
@@ -1181,3 +1194,4 @@
 
 </body>
 </html>
+
